@@ -1,0 +1,395 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Windows 12 Concept Shell</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="styles.css?v=20260211f" />
+</head>
+<body class="loading-active welcome-active">
+  <section class="loading-screen" id="loadingScreen">
+    <div class="loading-panel">
+      <div class="boot-logo" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <p class="loading-title">Windows 12</p>
+      <div class="loading-dots" aria-label="Loading">
+        <span></span><span></span><span></span><span></span>
+        <span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </section>
+  <section class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-panel">
+      <p class="welcome-sub">Windows 12 Concept</p>
+      <h1 id="welcomeHeading">Welcome back <span id="welcomeUserName">Windows 12 User</span></h1>
+      <p class="welcome-time" id="welcomeTime"></p>
+      <div class="account-picker hidden" id="welcomeAccountPicker">
+        <p class="muted">Choose an account to continue</p>
+        <div class="account-choice-list" id="welcomeAccountList"></div>
+      </div>
+      <button class="welcome-enter" id="welcomeEnter">Enter Desktop</button>
+    </div>
+  </section>
+  <main class="desktop-shell">
+    <aside class="desktop-icons">
+      <button class="desktop-icon" data-open-window="store-window">
+        <span class="icon-glyph ui-icon" data-icon="store"></span>
+        <span>Microsoft Store</span>
+      </button>
+      <button class="desktop-icon" data-open-window="explorer-window">
+        <span class="icon-glyph ui-icon" data-icon="folder"></span>
+        <span>File Explorer</span>
+      </button>
+      <button class="desktop-icon" data-open-window="settings-window">
+        <span class="icon-glyph ui-icon" data-icon="settings"></span>
+        <span>Settings</span>
+      </button>
+      <button class="desktop-icon" data-open-window="task-manager-window">
+        <span class="icon-glyph ui-icon" data-icon="task"></span>
+        <span>Task Manager</span>
+      </button>
+      <div class="desktop-app-icons" id="desktopAppIcons"></div>
+    </aside>
+
+    <section class="window-layer" id="windowLayer">
+      <article class="window hidden" id="store-window" data-title="Microsoft Store">
+        <header class="window-bar">
+          <strong>Microsoft Store</strong>
+          <div class="window-controls">
+            <button class="window-minimize" data-minimize-window="store-window">&#9472;</button>
+            <button class="window-fullscreen" data-fullscreen-window="store-window">&#9723;</button>
+            <button class="window-close" data-close-window="store-window">&#10005;</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <h2>Featured Apps</h2>
+          <p class="muted">Download apps, then click Open to launch them in their own windows.</p>
+          <div class="store-toolbar">
+            <input id="appSearch" class="app-search" type="search" placeholder="Search apps..." />
+          </div>
+          <div class="apps" id="apps"></div>
+        </div>
+      </article>
+
+      <article class="window hidden" id="explorer-window" data-title="File Explorer">
+        <header class="window-bar">
+          <strong>File Explorer</strong>
+          <div class="window-controls">
+            <button class="window-minimize" data-minimize-window="explorer-window">&#9472;</button>
+            <button class="window-fullscreen" data-fullscreen-window="explorer-window">&#9723;</button>
+            <button class="window-close" data-close-window="explorer-window">&#10005;</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <h2>Quick Access</h2>
+          <ul class="explorer-list">
+            <li>Desktop</li>
+            <li>Documents</li>
+            <li>Downloads</li>
+            <li>Pictures</li>
+          </ul>
+          <h3>Saved Notepads</h3>
+          <div class="downloaded-apps-list" id="notesFilesList"></div>
+          <p class="muted" id="notesFilesStatus">No saved notes yet.</p>
+          <h3>Pinned Apps</h3>
+          <div class="store-toolbar">
+            <input id="downloadedSearch" class="app-search" type="search" placeholder="Search downloaded apps..." />
+          </div>
+          <div class="downloaded-apps-list" id="downloadedAppsList"></div>
+          <p class="muted" id="explorerStatus">Install an app from Store first, then open it from here.</p>
+        </div>
+      </article>
+
+      <article class="window hidden" id="settings-window" data-title="Settings">
+        <header class="window-bar">
+          <strong>Settings</strong>
+          <div class="window-controls">
+            <button class="window-minimize" data-minimize-window="settings-window">&#9472;</button>
+            <button class="window-fullscreen" data-fullscreen-window="settings-window">&#9723;</button>
+            <button class="window-close" data-close-window="settings-window">&#10005;</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <h2>Settings</h2>
+          <div class="settings-layout">
+            <aside class="settings-panel">
+              <button class="settings-category active" data-settings-category="profile">Profile</button>
+              <button class="settings-category" data-settings-category="appearance">Appearance</button>
+              <button class="settings-category" data-settings-category="system">System</button>
+              <button class="settings-category" data-settings-category="personalization">Personalization</button>
+              <button class="settings-category" data-settings-category="about">About</button>
+            </aside>
+
+            <div class="settings-content">
+              <section class="settings-section" data-settings-cat="profile">
+                <h3>Profile</h3>
+                <label class="settings-label" for="userNameInput">Display Name</label>
+                <div class="settings-row">
+                  <input id="userNameInput" class="settings-input" type="text" placeholder="Windows 12 User" maxlength="40" />
+                  <button id="saveUserName" class="settings-btn">Save</button>
+                </div>
+                <p class="muted" id="userNameStatus">Default user: Windows 12 User</p>
+                <label class="settings-label" for="addAccountInput">Add Account</label>
+                <div class="settings-row">
+                  <input id="addAccountInput" class="settings-input" type="text" placeholder="New account name" maxlength="40" />
+                  <button id="addAccountButton" class="settings-btn settings-btn-secondary">Add Account</button>
+                </div>
+                <p class="muted" id="addAccountStatus">Create multiple accounts for welcome screen switching.</p>
+                <h4 style="margin: 12px 0 6px;">Accounts</h4>
+                <div class="downloaded-apps-list" id="accountsList"></div>
+                <p class="muted" id="accountsStatus">1 account available.</p>
+                <div class="settings-row" style="margin-top:10px;">
+                  <button id="logoutButton" class="settings-btn settings-btn-secondary">Log Out</button>
+                </div>
+              </section>
+
+              <section class="settings-section hidden" data-settings-cat="appearance">
+                <h3>Appearance</h3>
+                <label class="toggle-row" for="glassyToggle">
+                  <span>Super Glassy Mode</span>
+                  <input type="checkbox" id="glassyToggle" />
+                </label>
+                <p class="muted" id="glassyStatus">Super Glassy Mode is Off</p>
+
+                <label class="toggle-row" for="darkToggle">
+                  <span>Dark Glass Theme</span>
+                  <input type="checkbox" id="darkToggle" />
+                </label>
+                <p class="muted" id="darkStatus">Dark Glass Theme is Off</p>
+
+                <label class="settings-label" for="textColorInput">Text Color</label>
+                <div class="settings-row">
+                  <input id="textColorInput" class="settings-input" type="color" value="#ffffff" />
+                </div>
+                <p class="muted" id="textColorStatus">Current text color: #ffffff</p>
+
+                <label class="settings-label" for="taskbarTextColorInput">Taskbar Text Color</label>
+                <div class="settings-row">
+                  <input id="taskbarTextColorInput" class="settings-input" type="color" value="#ffffff" />
+                </div>
+                <p class="muted" id="taskbarTextColorStatus">Current taskbar text color: #ffffff</p>
+
+                <label class="settings-label" for="appTextColorInput">App Text Color</label>
+                <div class="settings-row">
+                  <input id="appTextColorInput" class="settings-input" type="color" value="#ffffff" />
+                </div>
+                <p class="muted" id="appTextColorStatus">Current app text color: #ffffff</p>
+
+                <label class="toggle-row" for="animationsToggle">
+                  <span>Enable Animations</span>
+                  <input type="checkbox" id="animationsToggle" />
+                </label>
+                <p class="muted" id="animationsStatus">Animations are On</p>
+              </section>
+
+              <section class="settings-section hidden" data-settings-cat="system">
+                <h3>System</h3>
+                <label class="toggle-row" for="showSecondsToggle">
+                  <span>Show Clock Seconds</span>
+                  <input type="checkbox" id="showSecondsToggle" />
+                </label>
+                <p class="muted" id="showSecondsStatus">Clock seconds are Off</p>
+
+                <label class="toggle-row" for="clock24Toggle">
+                  <span>Use 24-Hour Clock</span>
+                  <input type="checkbox" id="clock24Toggle" />
+                </label>
+                <p class="muted" id="clock24Status">24-hour clock is Off</p>
+
+                <label class="toggle-row" for="openStoreAtBootToggle">
+                  <span>Open Store On Startup</span>
+                  <input type="checkbox" id="openStoreAtBootToggle" />
+                </label>
+                <p class="muted" id="openStoreAtBootStatus">Store does not open on startup</p>
+
+                <div class="settings-row">
+                  <button id="saveLayout" class="settings-btn settings-btn-secondary">Save</button>
+                  <button id="loadLayout" class="settings-btn settings-btn-secondary">Load</button>
+                </div>
+                <p class="muted" id="layoutStatus">Use Save/Load to keep desktop layout.</p>
+
+                <div class="settings-row">
+                  <button id="resetPreferences" class="settings-btn settings-btn-secondary">Reset Preferences</button>
+                </div>
+                <p class="muted" id="resetPreferencesStatus">Preferences are saved automatically.</p>
+              </section>
+
+              <section class="settings-section hidden" data-settings-cat="personalization">
+                <h3>Personalization</h3>
+                <p class="muted">Customize widgets and desktop behavior.</p>
+                <label class="settings-label" for="wallpaperInput">Background Image</label>
+                <div class="settings-row">
+                  <input id="wallpaperInput" class="settings-input" type="file" accept="image/*" />
+                  <button id="clearWallpaper" class="settings-btn settings-btn-secondary">Clear</button>
+                </div>
+                <p class="muted" id="wallpaperStatus">No custom wallpaper selected.</p>
+                <ul class="predictions">
+                  <li>Clock widget is simplified for quick at-a-glance time.</li>
+                  <li>Widgets can be moved and personalized per card.</li>
+                  <li>Use Save/Load to restore your window + widget layout.</li>
+                </ul>
+              </section>
+
+              <section class="settings-section hidden" data-settings-cat="about">
+                <h3>Windows 12 Prediction</h3>
+                <ul class="predictions">
+                  <li>AI actions embedded into file, search, and settings flows.</li>
+                  <li>Store apps blending web and native experiences by default.</li>
+                  <li>Cloud-assisted personalization with local privacy controls.</li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="window hidden" id="task-manager-window" data-title="Task Manager">
+        <header class="window-bar">
+          <strong>Task Manager</strong>
+          <div class="window-controls">
+            <button class="window-minimize" data-minimize-window="task-manager-window">&#9472;</button>
+            <button class="window-fullscreen" data-fullscreen-window="task-manager-window">&#9723;</button>
+            <button class="window-close" data-close-window="task-manager-window">&#10005;</button>
+          </div>
+        </header>
+        <div class="window-body">
+          <h2>Running Apps</h2>
+          <p class="muted" id="taskManagerStatus">No running apps.</p>
+          <div class="task-list" id="taskManagerList"></div>
+        </div>
+      </article>
+    </section>
+
+    <template id="app-card-template">
+      <article class="app-card">
+        <div>
+          <h3 class="app-name-row">
+            <span class="app-icon"></span>
+            <span class="app-name"></span>
+          </h3>
+          <p class="app-description"></p>
+        </div>
+        <div class="app-actions">
+          <span class="app-size"></span>
+          <button class="download-btn">Download</button>
+          <div class="progress-wrap hidden">
+            <div class="progress-bar"></div>
+          </div>
+          <span class="status"></span>
+        </div>
+      </article>
+    </template>
+
+    <template id="app-window-template">
+      <article class="window app-window" data-app-window="true">
+        <header class="window-bar">
+          <strong class="window-title"></strong>
+          <div class="window-controls">
+            <button class="window-minimize app-window-minimize">&#9472;</button>
+            <button class="window-fullscreen app-window-fullscreen">&#9723;</button>
+            <button class="window-close app-window-close">&#10005;</button>
+          </div>
+        </header>
+        <div class="window-body app-window-body"></div>
+      </article>
+    </template>
+
+    <div class="start-menu hidden" id="startMenu">
+      <h3>Start</h3>
+      <div class="start-wallpapers">
+        <p class="start-subtitle">Built-in Wallpapers</p>
+        <div class="start-wallpaper-list">
+          <button class="start-wallpaper-btn" data-wallpaper-preset="default">Default</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="aurora">Aurora</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="sunset">Sunset</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="night">Night</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="gaming">Gaming</button>
+        </div>
+      </div>
+      <div class="start-pins">
+        <p class="start-subtitle">Pinned Apps</p>
+        <div class="start-pinned-apps" id="startPinnedApps"></div>
+      </div>
+      <button class="start-menu-item" data-start-action="open-store"><span class="menu-icon ui-icon" data-icon="store"></span>Microsoft Store</button>
+      <button class="start-menu-item" data-start-action="open-explorer"><span class="menu-icon ui-icon" data-icon="folder"></span>File Explorer</button>
+      <button class="start-menu-item" data-start-action="open-settings"><span class="menu-icon ui-icon" data-icon="settings"></span>Settings</button>
+      <button class="start-menu-item" data-start-action="open-task-manager"><span class="menu-icon ui-icon" data-icon="task"></span>Task Manager</button>
+      <button class="start-menu-item" data-start-action="toggle-glassy"><span class="menu-icon ui-icon" data-icon="spark"></span>Toggle Super Glassy</button>
+      <button class="start-menu-item" data-start-action="toggle-dark"><span class="menu-icon ui-icon" data-icon="moon"></span>Toggle Dark Glass</button>
+      <button class="start-menu-item" data-start-menu-mode="modern"><span class="menu-icon">&#9726;</span>Switch to Modern Start</button>
+      <button class="start-menu-item start-menu-item-warning" data-start-action="restart"><span class="menu-icon ui-icon" data-icon="restart"></span>Restart</button>
+      <button class="start-menu-item start-menu-item-danger" data-start-action="shutdown"><span class="menu-icon ui-icon" data-icon="power"></span>Shut Down</button>
+    </div>
+
+    <div class="start-menu-modern hidden" id="startMenuModern">
+      <div class="start-modern-head">
+        <input id="startModernSearch" class="start-modern-search" type="search" placeholder="Type here to search" />
+      </div>
+      <div class="start-modern-section">
+        <div class="start-modern-title-row">
+          <strong>Built-in Wallpapers</strong>
+        </div>
+        <div class="start-wallpaper-list">
+          <button class="start-wallpaper-btn" data-wallpaper-preset="default">Default</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="aurora">Aurora</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="sunset">Sunset</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="night">Night</button>
+          <button class="start-wallpaper-btn" data-wallpaper-preset="gaming">Gaming</button>
+        </div>
+      </div>
+      <div class="start-modern-section">
+        <div class="start-modern-title-row">
+          <strong>Pinned</strong>
+          <button class="start-modern-link" data-start-menu-mode="classic">Classic</button>
+        </div>
+        <div class="start-modern-grid" id="startPinnedAppsModern"></div>
+      </div>
+      <div class="start-modern-section">
+        <div class="start-modern-title-row">
+          <strong>All apps</strong>
+        </div>
+        <div class="start-modern-grid start-modern-grid-compact">
+          <button class="start-modern-app" data-start-action="open-store"><span class="menu-icon ui-icon" data-icon="store"></span><span>Store</span></button>
+          <button class="start-modern-app" data-start-action="open-explorer"><span class="menu-icon ui-icon" data-icon="folder"></span><span>Explorer</span></button>
+          <button class="start-modern-app" data-start-action="open-settings"><span class="menu-icon ui-icon" data-icon="settings"></span><span>Settings</span></button>
+          <button class="start-modern-app" data-start-action="open-task-manager"><span class="menu-icon ui-icon" data-icon="task"></span><span>Task Manager</span></button>
+          <button class="start-modern-app" data-start-action="open-winver"><span class="menu-icon ui-icon" data-icon="info"></span><span>winver</span></button>
+          <button class="start-modern-app" data-start-action="restart"><span class="menu-icon ui-icon" data-icon="restart"></span><span>Restart</span></button>
+        </div>
+      </div>
+    </div>
+
+    <section class="power-screen hidden" id="powerScreen">
+      <div class="power-dialog">
+        <h2 id="powerMessage">Shutting down...</h2>
+        <button class="power-on-button hidden" id="powerOnButton">Open Windows</button>
+      </div>
+    </section>
+
+    <div class="context-menu hidden" id="appContextMenu">
+      <button class="context-menu-item" data-cm-action="primary"></button>
+      <button class="context-menu-item" data-cm-action="pin-start"></button>
+      <button class="context-menu-item" data-cm-action="pin-taskbar"></button>
+      <button class="context-menu-item" data-cm-action="desktop"></button>
+      <button class="context-menu-item context-menu-danger" data-cm-action="uninstall">Uninstall</button>
+    </div>
+    <div class="context-menu hidden" id="desktopContextMenu">
+      <button class="context-menu-item" data-dm-action="add-widget">Add Widget</button>
+      <button class="context-menu-item" data-dm-action="add-clock-widget">Add Clock Widget</button>
+    </div>
+
+    <div class="widget-layer" id="widgetLayer"></div>
+
+    <footer class="taskbar">
+      <button class="start-button" id="startButton">Start</button>
+      <div class="taskbar-pinned" id="taskbarPinnedApps"></div>
+      <div class="taskbar-apps" id="taskbarApps"></div>
+      <div class="clock" id="clock"></div>
+    </footer>
+  </main>
+
+  <script src="app.js?v=20260211j"></script>
+</body>
+</html>
